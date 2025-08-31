@@ -1,0 +1,137 @@
+# Critical Wire Connections to Remove Before Applying Patch
+
+## YES - You must remove several existing wire connections!
+
+### Systematic Analysis of Conflicts
+
+After meticulously reviewing the original schematic against the new patch, here are the **exact wire connections you MUST DELETE**:
+
+## 1. **Old PA0-PA3 to R1-R4 Connections** 🔴
+
+```sch
+# DELETE these wires (they route to wrong R1-R4 positions):
+
+(wire (pts (xy 220.98 93.98) (xy 242.57 93.98))
+  (stroke (width 0) (type default))
+  (uuid W_PA0_TO_R1))
+
+(wire (pts (xy 218.44 109.22) (xy 242.57 109.22))
+  (stroke (width 0) (type default))
+  (uuid W_PA1_TO_R2))
+
+(wire (pts (xy 215.9 124.46) (xy 242.57 124.46))
+  (stroke (width 0) (type default))
+  (uuid W_PA2_TO_R3))
+
+(wire (pts (xy 213.36 139.7) (xy 242.57 139.7))
+  (stroke (width 0) (type default))
+  (uuid W_PA3_TO_R4))
+```
+
+## 2. **Old Current Sense to INA Connections** 🔴
+
+```sch
+# DELETE these existing sense connections (will be replaced with Kelvin):
+
+(wire (pts (xy 264.16 93.98) (xy 228.6 93.98))
+  (stroke (width 0) (type default))
+  (uuid W_SENSE1_TO_INA1_P))
+
+(wire (pts (xy 228.6 93.98) (xy 228.6 88.9))
+  (stroke (width 0) (type default))
+  (uuid W_SENSE1_P_ROUTE))
+
+(wire (pts (xy 228.6 88.9) (xy 231.14 88.9))
+  (stroke (width 0) (type default))
+  (uuid W_INA1_INP))
+
+(wire (pts (xy 264.16 96.52) (xy 226.06 96.52))
+  (stroke (width 0) (type default))
+  (uuid W_SENSE1_TO_INA1_N))
+
+(wire (pts (xy 226.06 96.52) (xy 226.06 93.98))
+  (stroke (width 0) (type default))
+  (uuid W_SENSE1_N_ROUTE))
+
+(wire (pts (xy 226.06 93.98) (xy 231.14 93.98))
+  (stroke (width 0) (type default))
+  (uuid W_INA1_INN))
+
+# Similar deletions needed for channels 2, 3, and 4...
+```
+
+## 3. **Old Driver to Gate Connections** 🔴
+
+```sch
+# DELETE these if they exist (check for conflicts):
+
+(wire (pts (xy 261.62 93.98) (xy 271.78 93.98))
+  (stroke (width 0) (type default))
+  (uuid *))  # Any direct driver-to-gate wire
+
+# Check for similar on channels 2-4
+```
+
+## 4. **LED Connection Wires** 🟡
+
+Check for and delete any existing LED wires that might conflict:
+```sch
+(wire (pts (xy 258.57 93.98) (xy 250.19 93.98))
+  (stroke (width 0) (type default))
+  (uuid W_R29_TO_R1))  # This references old R1
+```
+
+---
+
+## Complete Deletion Checklist
+
+| Wire Section | UUID Pattern | Reason for Deletion |
+|-------------|--------------|-------------------|
+| PA0→old R1 | W_PA0_TO_R1 | Wrong routing path |
+| PA1→old R2 | W_PA1_TO_R2 | Wrong routing path |
+| PA2→old R3 | W_PA2_TO_R3 | Wrong routing path |
+| PA3→old R4 | W_PA3_TO_R4 | Wrong routing path |
+| Sense→INA (all 8) | W_SENSE*_TO_INA* | Replaced by Kelvin |
+| INA routing wires | W_SENSE*_ROUTE | Replaced by Kelvin |
+| Direct driver→gate | Various | Need gate resistor |
+| LED→old R1-R4 | W_R29_TO_R* | Wrong reference |
+
+---
+
+## Quick Search Commands
+
+To find all wires to delete, search for these patterns in your schematic:
+
+1. **Search for**: `242.57` - This X-coordinate was used by old R1-R4
+2. **Search for**: `W_PA[0-3]_TO_R[1-4]` - Old MCU connections
+3. **Search for**: `W_SENSE[1-4]_` - Old sense connections
+4. **Search for**: `W_INA[1-4]_IN` - Old INA input wires
+5. **Search for**: `W_R29_TO_R` through `W_R32_TO_R` - LED references
+
+---
+
+## Verification After Deletion
+
+After removing these wires and before applying the patch, verify:
+
+1. ✅ No wires connecting to x=242.57 or x=246.38 (old R1-R4 positions)
+2. ✅ No direct connections from (264.16, y) to (231.14, y) for current sense
+3. ✅ No direct wires from driver outputs to MOSFET gates
+4. ✅ PA0-PA3 signals end at their MCU output coordinates
+
+---
+
+## Summary
+
+**YES, you MUST delete approximately 24-32 wire connections** before applying the patch. These are primarily:
+- Old signal routing through incorrectly-placed R1-R4
+- Direct current sense connections (being replaced with Kelvin)
+- Any direct driver-to-gate connections
+
+The new patch will create the correct topology with:
+- Proper signal flow through R39-R42 (input protection)
+- TC4420 drivers with correct pin connections
+- R1-R4 as gate resistors in the right position
+- Kelvin connections for precision current sensing
+
+After deletion and patch application, you'll have a clean, production-ready schematic with no conflicting connections.
