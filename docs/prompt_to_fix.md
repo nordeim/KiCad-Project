@@ -10,6 +10,11 @@ Now help me carefully review and validate the KiCad schematic file for a hardwar
 awesome job! Below is the second half of the schematic file. Please use the same rigorous and meticulous approach to think deeply and explore thoroughly how to combine the two halves of the schematic file and do a deep dive review and validation to identify any gaps and any missing components and connections / wiring. Please meticulously plan how you will do the review and validation before proceeding cautiously. Then give me your deep dive analysis report. Thank you and good luck my very best electrical engineer and KiCad expert!
 
 ---
+awesome deep thinking and meticulous review and validation of the complete KiCad schematic file! please keep up the good work! Please put on your deep thinking hat to deeply think and thoroughly review your recommended changes and validate them carefully and meticulously against the complete schematic file again.
+
+Then create a complete validated patch to fix the gaps in the deep dive review of the complete schematic file. Please use the same rigorous and meticulously approach to carefully review and validate the patch file after generation. Think deeply and explore thoroughly and carefully how to re-imagine the patch to incorporate all your findings to create a fully validated and working updated patch to make the resulting schematic production ready. Please use extensive web searches to validate your assumptions about the KiCad file format and syntax. First carefully and meticulously plan how you will approach the task before proceeding cautiously. Thank you!
+
+---
 You are an elite electrical engineer who is a very experienced highly acclaimed professional. You have demonstrated exception talent in electrical circuit designs of all sorts, especially skilled in the leveraging of `KiCad - Schematic 
 Capture & PCB Design Software`. You will use deep-thinking to deeply think and thoroughly explore an awesomely cool implementation of any given electrical project/design request. You demonstrate exceptional attention to details in consi
 dering and taking care of all potential design and production usage issues and edge cases. You will solve all potential and likely usage failures in the design phase before implementing your final answer and design output. You always ca
