@@ -3261,18 +3261,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (stroke (width 0) (type default))
     (uuid W_R6_TO_Q2))
   
-  (wire (pts (xy 264.16 109.22) (xy 228.6 109.22))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE2_TO_INA2_P))
-  
-  (wire (pts (xy 228.6 109.22) (xy 228.6 104.14))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE2_P_ROUTE))
-  
-  (wire (pts (xy 228.6 104.14) (xy 231.14 104.14))
-    (stroke (width 0) (type default))
-    (uuid W_INA2_INP))
-
   (wire (pts (xy 259.08 111.76) (xy 264.16 111.76))
     (stroke (width 0) (type default))
     (uuid W_R6_LO))
@@ -3297,18 +3285,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (stroke (width 0) (type default))
     (uuid W_R7_TO_Q3))
   
-  (wire (pts (xy 264.16 124.46) (xy 228.6 124.46))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE3_TO_INA3_P))
-  
-  (wire (pts (xy 228.6 124.46) (xy 228.6 119.38))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE3_P_ROUTE))
-  
-  (wire (pts (xy 228.6 119.38) (xy 231.14 119.38))
-    (stroke (width 0) (type default))
-    (uuid W_INA3_INP))
-
   (wire (pts (xy 259.08 127.0) (xy 264.16 127.0))
     (stroke (width 0) (type default))
     (uuid W_R7_LO))
@@ -3333,18 +3309,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (stroke (width 0) (type default))
     (uuid W_R8_TO_Q4))
   
-  (wire (pts (xy 264.16 139.7) (xy 228.6 139.7))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE4_TO_INA4_P))
-  
-  (wire (pts (xy 228.6 139.7) (xy 228.6 134.62))
-    (stroke (width 0) (type default))
-    (uuid W_SENSE4_P_ROUTE))
-  
-  (wire (pts (xy 228.6 134.62) (xy 231.14 134.62))
-    (stroke (width 0) (type default))
-    (uuid W_INA4_INP))
-
   (wire (pts (xy 259.08 142.24) (xy 264.16 142.24))
     (stroke (width 0) (type default))
     (uuid W_R8_LO))
