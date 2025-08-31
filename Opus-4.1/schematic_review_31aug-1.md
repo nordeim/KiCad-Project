@@ -1,3 +1,210 @@
+# Confirmation: Pre-Patch Deletion Requirements
+
+## ✅ **YES - DELETE those R1-R4 sections**
+
+### Detailed Deletion Analysis
+
+You are **CORRECT** to delete those four symbol definitions. Here's the comprehensive validation:
+
+#### **What to Delete:**
+
+1. **The Four Resistor Symbols R1-R4** (which you've identified correctly)
+2. **Associated Wire Connections** that reference these components
+
+### **Additional Wires to Delete:**
+
+Search for and delete these wire segments that connect to the old R1-R4:
+
+```sch
+# DELETE these wire connections to old R1-R4:
+
+(wire (pts (xy 242.57 93.98) (xy 246.38 93.98))
+  (uuid W_PA0_TO_R1))  # Old connection to R1
+
+(wire (pts (xy 250.19 93.98) (xy 271.78 93.98))
+  (uuid W_R1_TO_GATE))  # Old R1 output
+
+(wire (pts (xy 242.57 109.22) (xy 246.38 109.22))
+  (uuid W_PA1_TO_R2))  # Old connection to R2
+
+(wire (pts (xy 250.19 109.22) (xy 271.78 109.22))
+  (uuid W_R2_TO_GATE))  # Old R2 output
+
+(wire (pts (xy 242.57 124.46) (xy 246.38 124.46))
+  (uuid W_PA2_TO_R3))  # Old connection to R3
+
+(wire (pts (xy 250.19 124.46) (xy 271.78 124.46))
+  (uuid W_R3_TO_GATE))  # Old R3 output
+
+(wire (pts (xy 242.57 139.7) (xy 246.38 139.7))
+  (uuid W_PA3_TO_R4))  # Old connection to R4
+
+(wire (pts (xy 250.19 139.7) (xy 271.78 139.7))
+  (uuid W_R4_TO_GATE))  # Old R4 output
+```
+
+### **Complete Deletion Checklist:**
+
+| Component/Wire | Location | Why Delete | 
+|---------------|----------|------------|
+| R1 (10Ω) | x=246.38, y=93.98 | Wrong position & value |
+| R2 (10Ω) | x=246.38, y=109.22 | Wrong position & value |
+| R3 (10Ω) | x=246.38, y=124.46 | Wrong position & value |
+| R4 (10Ω) | x=246.38, y=139.7 | Wrong position & value |
+| Wire: PA0→R1 | Various UUIDs | Will be replaced |
+| Wire: R1→Gate | Various UUIDs | Will be replaced |
+| (Similar for R2-R4) | | |
+
+### **What the Patch Will Add:**
+
+1. **New R1-R4** at x=267.97 (47Ω gate resistors) - CORRECT position
+2. **New R39-R42** at x=243.84 (1kΩ input resistors) - Protection for MCU
+3. **Corrected wire connections** for proper signal flow
+
+### **Signal Path After Patch:**
+
+```
+BEFORE (INCORRECT):
+MCU (PA0) → R1(10Ω) → TC4420 Input → TC4420 Output → MOSFET Gate ❌
+
+AFTER (CORRECT):
+MCU (PA0) → R39(1kΩ) → TC4420 Input → TC4420 Output → R1(47Ω) → MOSFET Gate ✅
+```
+
+### **Also Consider Deleting:**
+
+Look for these LED resistor connections that might need updating:
+
+```sch
+# These might need updating after R1-R4 move:
+(wire (pts (xy 258.57 93.98) (xy 250.19 93.98))
+  (uuid W_R29_TO_R1))  # R29 connects to old R1 position
+```
+
+### **Verification After Patch:**
+
+After applying the patch, verify:
+1. ✅ Each MOSFET gate has a 47Ω series resistor
+2. ✅ Each MCU output has a 1kΩ protective resistor  
+3. ✅ Gate drivers have proper bypass capacitors
+4. ✅ Current sense resistors are 33mΩ for headroom
+
+### **Final Confirmation:**
+
+**YES, DELETE the four R1-R4 symbol definitions you identified**, plus their associated wire connections. The patch will create the correct topology with:
+- R1-R4: 47Ω gate resistors (new position)
+- R39-R42: 1kΩ input resistors (MCU protection)
+- R5-R8: 33mΩ sense resistors (updated values)
+
+This deletion and patch application will transform the circuit from a potentially unstable direct-drive configuration to a robust, production-ready gate drive architecture suitable for industrial PWM control.
+
+```to_delete
+  (symbol (lib_id "Device:R") (at 246.38 93.98 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d)
+    (property "Reference" "R1" (at 246.38 91.44 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "10R" (at 246.38 93.98 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 246.38 95.758 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 246.38 93.98 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid a8b9c0d1-e2f3-4567-abcd-ef3456789012))
+    (pin "2" (uuid a8b9c0d1-e2f3-4567-abcd-ef3456789013))
+    (instances
+      (project "RS485_LoadSwitch"
+        (path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+          (reference "R1") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Device:R") (at 246.38 109.22 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 4a5b6c7d-8e9f-0a1b-2c3d-4e5f6a7b8c9d)
+    (property "Reference" "R2" (at 246.38 106.68 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "10R" (at 246.38 109.22 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 246.38 110.998 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 246.38 109.22 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid b9c0d1e2-f3a4-5678-bcde-fa4567890123))
+    (pin "2" (uuid b9c0d1e2-f3a4-5678-bcde-fa4567890124))
+    (instances
+      (project "RS485_LoadSwitch"
+        (path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+          (reference "R2") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Device:R") (at 246.38 124.46 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 5a6b7c8d-9e0f-1a2b-3c4d-5e6f7a8b9c0d)
+    (property "Reference" "R3" (at 246.38 121.92 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "10R" (at 246.38 124.46 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 246.38 126.238 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 246.38 124.46 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid c0d1e2f3-a4b5-6789-cdef-ab5678901234))
+    (pin "2" (uuid c0d1e2f3-a4b5-6789-cdef-ab5678901235))
+    (instances
+      (project "RS485_LoadSwitch"
+        (path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+          (reference "R3") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Device:R") (at 246.38 139.7 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 6a7b8c9d-0e1f-2a3b-4c5d-6e7f8a9b0c1d)
+    (property "Reference" "R4" (at 246.38 137.16 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Value" "10R" (at 246.38 139.7 90)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 246.38 141.478 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 246.38 139.7 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid d1e2f3a4-b5c6-7890-defa-bc6789012345))
+    (pin "2" (uuid d1e2f3a4-b5c6-7890-defa-bc6789012346))
+    (instances
+      (project "RS485_LoadSwitch"
+        (path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+          (reference "R4") (unit 1)
+        )
+      )
+    )
+  )
+```
+
+---
 # Deep Validation and Production-Ready Patch Generation
 
 ## Phase 1: Re-Validation Against Complete Schematic
