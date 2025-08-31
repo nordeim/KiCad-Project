@@ -5205,10 +5205,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (stroke (width 0) (type default))
     (uuid W_TP4_GND))
 
-  (wire (pts (xy 258.57 93.98) (xy 250.19 93.98))
-    (stroke (width 0) (type default))
-    (uuid W_R29_TO_R1))
-
   (wire (pts (xy 264.16 93.98) (xy 262.89 93.98))
     (stroke (width 0) (type default))
     (uuid W_R29_TO_LED))
@@ -5274,10 +5270,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (pin "1" (uuid R_LED_CH4-1))
     (pin "2" (uuid R_LED_CH4-2)))
 
-  (wire (pts (xy 258.57 109.22) (xy 250.19 109.22))
-    (stroke (width 0) (type default))
-    (uuid W_R30_TO_R2))
-
   (wire (pts (xy 264.16 109.22) (xy 262.89 109.22))
     (stroke (width 0) (type default))
     (uuid W_R30_TO_LED2))
@@ -5286,10 +5278,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
     (stroke (width 0) (type default))
     (uuid W_LED_CH2_K))
 
-  (wire (pts (xy 258.57 124.46) (xy 250.19 124.46))
-    (stroke (width 0) (type default))
-    (uuid W_R31_TO_R3))
-
   (wire (pts (xy 264.16 124.46) (xy 262.89 124.46))
     (stroke (width 0) (type default))
     (uuid W_R31_TO_LED3))
@@ -5297,10 +5285,6 @@ size 2.54 2.54) (thickness 0.254) bold) (justify left bottom))
   (wire (pts (xy 270.51 124.46) (xy 271.78 124.46))
     (stroke (width 0) (type default))
     (uuid W_LED_CH3_K))
-
-  (wire (pts (xy 258.57 139.7) (xy 250.19 139.7))
-    (stroke (width 0) (type default))
-    (uuid W_R32_TO_R4))
 
   (wire (pts (xy 264.16 139.7) (xy 262.89 139.7))
     (stroke (width 0) (type default))
